@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background-color: #121417;
+  color: #1f2328;
+  overflow: hidden;
+}
+
+/* 화면 공통: 평소에는 숨기고 active가 붙은 화면만 표시 */
+.screen {
+  display: none;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ================= 1. 시작 화면 ================= */
+#screen-intro.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f4f1ea 0%, #e7e2d8 100%);
+  padding: 24px;
+}
+
+.intro-card {
+  max-width: 480px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 44px 36px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #7c7465;
+  margin-bottom: 12px;
+}
+
+.intro-card h1 {
+  font-size: 32px;
+  margin-bottom: 18px;
+  color: #1a1a1a;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 16px;
+}
+
+.tip {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5a5346;
+  background: #f7f4ee;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+/* ================= 버튼 공통 ================= */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background-color: #1f2328;
+  color: #ffffff;
+}
+
+.btn.secondary {
+  background-color: #e9ecef;
+  color: #1f2328;
+}
+
+.btn.danger {
+  background-color: #d9483b;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ================= 2. 로드뷰 화면 ================= */
+#roadview {
+  width: 100%;
+  height: 100%;
+  background-color: #2b3036; /* 3단계에서 로드뷰가 채워질 임시 배경 */
+}
+
+/* 왼쪽 위 미니맵 컨테이너 */
+#minimap-wrapper {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 240px;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+  background-color: #dce3ea; /* 3단계에서 미니맵이 채워질 임시 배경 */
+}
+
+#minimap {
+  width: 100%;
+  height: 100%;
+}
+
+/* 미니맵 정중앙에 항상 고정되는 사용자 아이콘 */
+#user-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background-color: #ff4d4f;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(255, 77, 79, 0.3);
+  pointer-events: none; /* 아이콘이 지도 드래그를 방해하지 않도록 설정 */
+  z-index: 20;
+}
+
+/* 오른쪽 위 끝내기 버튼 */
+.floating-top-right {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+/* ================= 3. 결과 화면 ================= */
+#result-map {
+  width: 100%;
+  height: 100%;
+  background-color: #e6ebe8; /* 5단계에서 결과 지도가 채워질 임시 배경 */
+}
+
+.result-panel {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 20px 28px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+}
+
+.stat-item strong {
+  font-size: 20px;
+  color: #1a1a1a;
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+}

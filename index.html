@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadview Drawing — 지도 위의 산책</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 카카오맵 Web API (아래 appkey= 뒤에 본인의 JavaScript 키를 넣으세요) -->
+  <script
+    type="text/javascript"
+    src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=fc941e6892a7471999f7247d04ba8ae6"
+  ></script>
+</head>
+<body>
+
+  <!-- ================= 1. 시작 화면 ================= -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-card">
+      <p class="subtitle">INTERACTIVE MAP DRAWING</p>
+      <h1>지도 위의 산책</h1>
+      <p class="description">
+        로드뷰로 실제 세상을 걸으며 이동한 경로가<br />
+        지도라는 거대한 도화지 위에 한 줄기 붓질로 남습니다.
+      </p>
+      <p class="tip">
+        한곳에 오래 머무를수록 선이 <strong>굵어지고</strong>,<br />
+        빠르게 지나간 구간은 <strong>얇게</strong> 그려집니다.
+      </p>
+      <button id="btn-start" class="btn primary">산책 시작하기</button>
+    </div>
+  </section>
+
+  <!-- ================= 2. 로드뷰 화면 ================= -->
+  <section id="screen-walk" class="screen">
+    <!-- 전체화면 로드뷰 영역 -->
+    <div id="roadview"></div>
+
+    <!-- 왼쪽 위: 게임 스타일 미니맵 -->
+    <div id="minimap-wrapper">
+      <div id="minimap"></div>
+      <!-- 지도가 움직여도 항상 정중앙에 고정되는 사용자 위치 아이콘 -->
+      <div id="user-marker" title="현재 위치"></div>
+    </div>
+
+    <!-- 오른쪽 위: 끝내기 버튼 -->
+    <button id="btn-finish" class="btn danger floating-top-right">끝내기</button>
+  </section>
+
+  <!-- ================= 3. 결과 화면 ================= -->
+  <section id="screen-result" class="screen">
+    <!-- 전체화면 결과 지도 영역 -->
+    <div id="result-map"></div>
+
+    <!-- 하단 결과 요약 및 버튼 패널 -->
+    <div class="result-panel">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">총 이동 횟수</span>
+          <strong id="stat-moves">0회</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">총 이동 거리</span>
+          <strong id="stat-distance">0m</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-save" class="btn primary">PNG로 저장하기</button>
+        <button id="btn-restart" class="btn secondary">다시 걷기</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
