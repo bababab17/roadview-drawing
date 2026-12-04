@@ -1,14 +1,15 @@
 // ================= 설정값 =================
 // 출발 장소: 서울대학교 관악캠퍼스 정문 좌표
-const START_LAT = 37.466287;
-const START_LNG = 126.948156;
+const START_LAT = 37.466630;
+const START_LNG = 126.948333;
 const START_PLACE_NAME = "서울대학교 관악캠퍼스 정문";
+const START_PAN = 160;
 
 // 붓질(선) 스타일 설정
 const BRUSH_COLOR = "#d9483b"; // 선 색상 (원하는 색상 코드로 변경 가능)
 const MIN_WEIGHT = 2;          // 빠르게 지나갈 때 최소 굵기 (px)
-const MAX_WEIGHT = 18;         // 오래 머무를 때 최대 굵기 (px)
-const MAX_DWELL_SEC = 10;      // 이 시간(초) 이상 머무르면 최대 굵기 적용
+const MAX_WEIGHT = 8;         // 오래 머무를 때 최대 굵기 (px)
+const MAX_DWELL_SEC = 6;      // 이 시간(초) 이상 머무르면 최대 굵기 적용
 
 // ================= 화면 및 버튼 요소 =================
 const screens = {
@@ -90,6 +91,7 @@ function handlePositionChanged() {
     lastPosition = currentPos;
     lastMoveTime = Date.now();
     isWaitingForStartPos = false;
+    roadview.setViewpoint({ pan: START_PAN, tilt: 0, zoom: 0 });
     return;
   }
 
@@ -165,6 +167,7 @@ function initWalkScreen() {
     lastPosition = currentPos;
     lastMoveTime = Date.now();
     isWaitingForStartPos = false;
+    roadview.setViewpoint({ pan: START_PAN, tilt: 0, zoom: 0 });
   });
 
   kakao.maps.event.addListener(roadview, "position_changed", handlePositionChanged);
@@ -186,6 +189,7 @@ function moveRoadviewTo(position) {
       lastPosition = currentPos;
       lastMoveTime = Date.now();
       isWaitingForStartPos = false;
+      roadview.setViewpoint({ pan: START_PAN, tilt: 0, zoom: 0 });
       return;
     }
 
@@ -405,6 +409,11 @@ btnFinish.addEventListener("click", () => {
 btnRestart.addEventListener("click", () => {
   showScreen("walk");
   initWalkScreen();
+});
+
+// 4. PNG로 저장하기
+btnSave.addEventListener("click", () => {
+  exportArtworkAsPNG();
 });
 
 // 4. PNG로 저장하기
